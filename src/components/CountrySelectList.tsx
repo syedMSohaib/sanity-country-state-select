@@ -64,7 +64,7 @@ export const CountrySelectList = (props: CountrySelectListProps) => {
         onChange(PatchEvent.from(set(value)))
       }
     },
-    [currentState, onChange],
+    [currentCountry, onChange, value],
   )
 
   return (

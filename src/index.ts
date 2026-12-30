@@ -1,4 +1,4 @@
-import {definePlugin, castFromTyped} from '@sanity-typed/types'
+import {definePlugin, castFromTyped} from './typed'
 import {schema} from './schemas'
 
 interface MyPluginConfig {

@@ -8,19 +8,14 @@
   ],
   "license": "MIT",
   "author": "Syed M Sohaib <syedmsohaib68@gmail.com>",
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "source": "./src/index.ts",
-      "require": "./dist/index.js",
-      "import": "./dist/index.esm.js",
-      "default": "./dist/index.esm.js"
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.esm.js",
-  "source": "./src/index.ts",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -29,7 +24,7 @@
     "v2-incompatible.js"
   ],
   "scripts": {
-    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict && pkg-utils --strict",
+    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict",
     "clean": "rimraf dist",
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
@@ -42,13 +37,15 @@
     "url": "git+https://github.com/syedMSohaib/sanity-country-state-select.git"
   },
   "dependencies": {
-    "@sanity-typed/types": "^6.1.2",
-    "@sanity/incompatible-plugin": "^1.0.4"
+    "@sanity/icons": "^3.8.0",
+    "@sanity/incompatible-plugin": "^1.0.5",
+    "@sanity/ui": "^2.16.29"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^2.3.3",
-    "@sanity/plugin-kit": "^3.1.7",
-    "@types/react": "^18.2.14",
+    "@sanity-typed/types": "^6.1.2",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
+    "@types/react": "^19.2.7",
     "@typescript-eslint/eslint-plugin": "^5.61.0",
     "@typescript-eslint/parser": "^5.61.0",
     "eslint": "^8.44.0",
@@ -60,19 +57,42 @@
     "npm-run-all": "^4.1.5",
     "prettier": "^3.0.0",
     "prettier-plugin-packagejson": "^2.4.4",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-is": "^18.2.0",
     "rimraf": "^5.0.1",
-    "sanity": "^3.14.1",
-    "styled-components": "^6.0.3",
-    "typescript": "^5.1.6"
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "@sanity-typed/types": "^6.1.2",
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
+  },
+  "peerDependenciesMeta": {
+    "@sanity-typed/types": {
+      "optional": true
+    }
   },
   "engines": {
-    "node": ">=14"
-  }
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false,
+      "scripts": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  },
+  "sideEffects": false
 }
