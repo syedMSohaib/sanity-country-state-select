@@ -1,4 +1,4 @@
-import {defineType, ObjectDefinition} from '@sanity-typed/types'
+import {defineType, ObjectDefinition} from '../typed'
 import {CountryListOption} from '../components/countrySelectList.type'
 import {CountrySelectList} from '../components/CountrySelectList'
 

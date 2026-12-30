@@ -1,6 +1,6 @@
 # sanity-plugin-country-state-select
 
-> This is a **Sanity Studio v3** plugin.
+> This is a **Sanity Studio v6 and v7** plugin.
 
 ## What is it?
 
